@@ -65,8 +65,8 @@ namespace bench
         // Applies one "--key=value" / "--key value" / "--flag" / "--no-flag" token. Returns false with error filled if the key is unknown here; consumed is set when the following argument was taken as the value.
         bool ApplyOption(std::string_view token, const char *next, bool *consumed, std::string *error);
 
-        // Renders each key with its type, default and doc string, for --help.
-        void AppendUsage(std::string *out) const;
+        // Renders runtime options, or fixed build settings, for --help.
+        void AppendUsage(std::string *out, bool build_settings = false) const;
 
         // Nested one level on '.'.
         void WriteJson(JsonWriter &writer) const;

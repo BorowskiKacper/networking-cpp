@@ -315,18 +315,33 @@ namespace bench
         return true;
     }
 
-    void ValueMap::AppendUsage(std::string *out) const
+    void ValueMap::AppendUsage(std::string *out, bool build_settings) const
     {
         for (const Entry &entry : entries_)
         {
+            if (entry.fixed != build_settings)
+                continue;
+
+            if (build_settings)
+            {
+                std::string line = "  " + entry.key;
+                while (line.size() < 28)
+                    line += ' ';
+                line += ValueToString(entry);
+                while (line.size() < 46)
+                    line += ' ';
+                line += entry.doc;
+                *out += line + '\n';
+                continue;
+            }
+
             std::string line = "  --" + entry.key;
             if (entry.type != Type::kBool)
                 line += "=<" + std::string(TypeName(entry.type)) + ">";
             while (line.size() < 46)
                 line += ' ';
             line += entry.doc;
-            line += entry.fixed ? "  [fixed at build time: " + ValueToString(entry) + "]"
-                                : "  [default: " + ValueToString(entry) + "]";
+            line += "  [default: " + ValueToString(entry) + "]";
             *out += line;
             *out += '\n';
         }
@@ -479,7 +494,8 @@ namespace bench
 
     std::string UsageString(std::string_view program, std::initializer_list<const ValueMap *> maps)
     {
-        std::string usage = "Usage: " + std::string(program) + " [--key=value ...]\n\n";
+        std::string usage = "Usage: " + std::string(program) + " [--key=value ...]\n\nOptions:\n";
+        std::string build_settings;
         bool first = true;
         for (const ValueMap *map : maps)
         {
@@ -487,7 +503,10 @@ namespace bench
                 usage += '\n';
             first = false;
             map->AppendUsage(&usage);
+            map->AppendUsage(&build_settings, true);
         }
+        if (!build_settings.empty())
+            usage += "\nBuild settings (fixed at compile time):\n" + build_settings;
         return usage;
     }
 }
