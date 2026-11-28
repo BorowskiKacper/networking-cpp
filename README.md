@@ -44,148 +44,47 @@ _Run `20261116T162221Z-fd861735-140da10c` &middot; commit `fd861735+dirty` &midd
 
 ### Online Metrics:
 <!-- ONLINE METRICS_START -->
-* Total Time (ns): 1145804717678
-* MOLDUDP64 Packets sent (packets): 5746639
-* MOLDUDP64 Packets received (packets): 5746478
-* MOLDUDP64 Packet Drop Rate: 0
-* Messages sent (msgs): 268744780
-* Messages received (msgs): 268737166
-* Message Drop Rate: 0
+_Run `20261128T022130Z-1772adb0-148f03e3` &middot; commit `1772adb0+dirty` &middot; Latitude 5320 &middot; 2026-11-28T02:21:30Z_
+
+* Total Time (ns): 221,104,693,165
+* MOLDUDP64 Packets sent (packets): 5,746,639
+* MOLDUDP64 Packets received (packets): 5,746,639
+* MOLDUDP64 Packet Drop Rate: 0.000e+00
+* Messages sent (msgs): 268,744,780
+* Messages received (msgs): 268,744,780
+* Message Drop Rate: 0.000e+00
 * Ring full stalls (RX waiting on the parse thread): 0
-* Max ring depth (slots): 63
-#### Overall: 
-* Processing Time per Message (ns/msg): 359.011
-* total (msgs): 268734779
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 134.641
-    * p90: 387.854
-    * p99: 970.744
-    * p99.9: 4273.05
-    * max: 262483
-    * clipped (msgs): 0
+* Max ring depth (slots): 83
+* ns_per_cycle (ns/cycle): 0.554077 (drift over the run: +1.18e-06)
 
-#### End to end (socket to parsed): 
-* Processing Time per Message (ns/msg): 163902
-* total (msgs): 268734779
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 61560.2
-    * p90: 212198
-    * p99: 442553
-    * p99.9: 739857
-    * max: 1.90556e+06
-    * clipped (msgs): 0
-ns_per_cycle: 0.554078
-Again find ns_per_cycle: 0.554078
+| Histogram | samples | mean | p50 | p90 | p99 | p99.9 | max |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| overall | 268,734,779 | 168.3 ns | 106.9 ns | 334.7 ns | 882.1 ns | 4.1 us | 547.4 us |
+| end_to_end | 268,734,779 | 117.0 us | 89.1 us | 257.6 us | 428.9 us | 830.6 us | 2.21 ms |
 
-#### msg_type S: 
-* Processing Time per Message (ns/msg): 28522.4
-* total (msgs): 5
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 15106.4
-    * p90: 17517.7
-    * p99: 17517.7
-    * p99.9: 17517.7
-    * max: 17485
-    * clipped (msgs): 0
+<details><summary>Per message type</summary>
 
-#### msg_type R: 
-* Processing Time per Message (ns/msg): -nan
-* total (msgs): 0
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 0
-    * p90: 0
-    * p99: 0
-    * p99.9: 0
-    * max: 0
-    * clipped (msgs): 0
+| Histogram | samples | mean | p50 | p90 | p99 | p99.9 | max |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 117,145,568 | 148.2 ns | 88.1 ns | 285.9 ns | 828.9 ns | 4.0 us | 203.9 us |
+| D | 114,360,997 | 183.7 ns | 124.7 ns | 361.3 ns | 908.7 ns | 4.2 us | 547.4 us |
+| U | 21,639,067 | 240.8 ns | 193.9 ns | 432.2 ns | 970.7 ns | 4.3 us | 293.1 us |
+| E | 5,722,824 | 185.4 ns | 122.5 ns | 387.9 ns | 944.1 ns | 4.2 us | 22.8 us |
+| I | 4,024,315 | 10.9 ns | 10.0 ns | 14.4 ns | 16.1 ns | 19.4 ns | 8.3 us |
+| X | 2,787,676 | 107.8 ns | 44.3 ns | 262.6 ns | 802.3 ns | 1.1 us | 19.9 us |
+| F | 1,485,888 | 142.8 ns | 95.9 ns | 275.9 ns | 811.2 ns | 1.1 us | 41.7 us |
+| P | 1,218,602 | 14.2 ns | 14.4 ns | 16.1 ns | 20.5 ns | 34.9 ns | 4.6 us |
+| L | 215,161 | 9.7 ns | 9.4 ns | 10.5 ns | 12.2 ns | 17.7 ns | 2.7 us |
+| C | 99,917 | 111.5 ns | 46.5 ns | 271.5 ns | 820.0 ns | 1.1 us | 13.7 us |
+| Q | 17,836 | 15.1 ns | 15.0 ns | 17.7 ns | 20.5 ns | 38.8 ns | 491.5 ns |
+| Y | 8,466 | 9.7 ns | 9.4 ns | 10.5 ns | 13.3 ns | 17.2 ns | 37.1 ns |
+| H | 8,419 | 9.9 ns | 9.4 ns | 11.1 ns | 15.5 ns | 51.0 ns | 103.1 ns |
+| J | 34 | 13.9 ns | 13.9 ns | 16.1 ns | 18.3 ns | 18.3 ns | 18.3 ns |
+| S | 5 | 19.5 us | 16.0 us | 29.9 us | 29.9 us | 29.9 us | 29.9 us |
+| K | 3 | 16.6 ns | 16.1 ns | 18.3 ns | 18.3 ns | 18.3 ns | 18.3 ns |
+| V | 1 | 12.7 ns | 12.7 ns | 12.7 ns | 12.7 ns | 12.7 ns | 12.7 ns |
 
-#### msg_type A: 
-* Processing Time per Message (ns/msg): 310.052
-* total (msgs): 117145568
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 92.5309
-    * p90: 316.932
-    * p99: 899.822
-    * p99.9: 3918.44
-    * max: 262483
-    * clipped (msgs): 0
-
-#### msg_type F: 
-* Processing Time per Message (ns/msg): 252.975
-* total (msgs): 1485888
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 55.4078
-    * p90: 285.904
-    * p99: 864.361
-    * p99.9: 4166.66
-    * max: 54895.8
-    * clipped (msgs): 0
-
-#### msg_type E: 
-* Processing Time per Message (ns/msg): 390.824
-* total (msgs): 5722824
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 140.182
-    * p90: 441.046
-    * p99: 1023.94
-    * p99.9: 4716.31
-    * max: 65950.2
-    * clipped (msgs): 0
-
-#### msg_type C: 
-* Processing Time per Message (ns/msg): 242.099
-* total (msgs): 99917
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 46.5425
-    * p90: 339.095
-    * p99: 926.418
-    * p99.9: 1710.99
-    * max: 15233.3
-    * clipped (msgs): 0
-
-#### msg_type X: 
-* Processing Time per Message (ns/msg): 237.957
-* total (msgs): 2787676
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 46.5425
-    * p90: 330.23
-    * p99: 908.687
-    * p99.9: 1710.99
-    * max: 99978.3
-    * clipped (msgs): 0
-
-#### msg_type D: 
-* Processing Time per Message (ns/msg): 401.95
-* total (msgs): 114360997
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 160.682
-    * p90: 410.017
-    * p99: 997.34
-    * p99.9: 4716.31
-    * max: 154292
-    * clipped (msgs): 0
-
-#### msg_type U: 
-* Processing Time per Message (ns/msg): 497.471
-* total (msgs): 21639067
-* ns_per_cycle (ns/cycle): 0.554078
-* HDR Histogram (ns/msg): 
-    * p50: 229.388
-    * p90: 489.805
-    * p99: 1050.53
-    * p99.9: 6063.82
-    * max: 181212
-    * clipped (msgs): 0
+</details>
 <!-- ONLINE METRICS_END -->
 
 
